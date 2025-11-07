@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MathQuest — RoboMath Final Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar card">
+      <div class="brand">
+        <div class="logo">MQ</div>
+        <div>
+          <div class="title">MathQuest</div>
+          <div class="subtitle">RoboMath — Eğlenerek Öğren</div>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div id="stat-score" class="stat">⭐ Skor: 0</div>
+        <div id="stat-coins" class="stat">🪙 Coin: 0</div>
+        <div id="stat-lives" class="stat">❤️ Can: 5</div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="left card game">
+        <div id="scene" class="scene space"></div>
+
+        <div class="progress-row" id="progressRow"></div>
+
+        <div id="questionArea" class="question">
+          <div class="qtop">
+            <div id="qtext" class="qtext">Yükleniyor...</div>
+            <div id="timer" class="timer">⏱ 0s</div>
+          </div>
+          <div id="choices" class="choices"></div>
+
+          <div class="action-row">
+            <button id="hintBtn" class="btn">İpucu (10)</button>
+            <button id="nextBtn" class="btn">Geç</button>
+            <button id="menuBtn" class="btn-ghost">Menü</button>
+          </div>
+          <div id="message" class="message"></div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <div class="card-panel">
+          <h3>Tema Seç</h3>
+          <div class="theme-row">
+            <button class="theme-btn btn active" data-theme="space">Uzay</button>
+            <button class="theme-btn btn" data-theme="ocean">Okyanus</button>
+            <button class="theme-btn btn" data-theme="forest">Orman</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h3>Market</h3>
+          <button id="marketBtn" class="btn">Market Aç</button>
+        </div>
+
+        <div class="card-panel">
+          <h3>Arkadaşla Oyna</h3>
+          <button id="coopBtn" class="btn">Davet Oluştur</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Oyun modları -->
+    <div id="modeOverlay" class="overlay">
+      <div class="modes card-panel">
+        <button id="mode-normal" class="mode">📚 Normal<br><small>5 soru</small></button>
+        <button id="mode-timerace" class="mode">⏱️ Zaman Yarışı</button>
+        <button id="mode-infinite" class="mode">♾️ Sonsuz</button>
+      </div>
+    </div>
+
+    <!-- Robot -->
+    <div id="robotWrap" class="robot-wrap">
+      <img id="robotAvatar" src="avatar.png" alt="RoboMath" class="robot-avatar">
+      <div id="speech" class="speech">Hoş geldin! Bir mod seç.</div>
+    </div>
+
+    <!-- Market Modal -->
+    <div id="marketModal" class="modal" aria-hidden="true">
+      <div class="modal-card">
+        <h2>Market</h2>
+        <button id="buyLife" class="btn">❤️ +1 Can (20 coin)</button>
+        <button id="buyXP" class="btn">⭐ +50 XP (40 coin)</button>
+        <button id="buyVoice" class="btn">🎵 Ses Paketi (50 coin)</button>
+        <button id="buyAvatar" class="btn">🎭 Avatar (30 coin)</button>
+        <button id="closeMarket" class="btn-ghost">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="robotAudio" src="robot.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
